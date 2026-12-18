@@ -68,10 +68,10 @@ const groupCells = (i: number) => {
   return c.kind === 'street' ? BOARD.flatMap((x, j) => (x.kind === 'street' && x.group === c.group ? [j] : [])) : [i];
 };
 const groupHasHouses = (s: State, i: number) => groupCells(i).some((j) => (s.props[j]?.houses ?? 0) > 0);
-const countOwned = (s: State, owner: string, kind: Cell['kind']) =>
+const countOwned = (s: Pick<State, 'props'>, owner: string, kind: Cell['kind']) =>
   BOARD.filter((c, j) => c.kind === kind && s.props[j]?.owner === owner).length;
 
-export function rentFor(s: State, i: number): number {
+export function rentFor(s: Pick<State, 'props' | 'dice'>, i: number): number {
   const pr = s.props[i];
   const c = priced(i);
   if (!pr || pr.mortgaged) return 0;

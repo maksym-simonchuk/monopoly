@@ -31,7 +31,7 @@ export function attachRooms(io: Server, t: Timings = DEFAULT_TIMINGS) {
       hostId: r.hostId,
       seats: r.seats.map((s) => ({ id: s.id, name: s.name, online: s.socket !== null })),
       game: r.game && publicView(r.game),
-      deadline: r.deadline,
+      msLeft: r.deadline && r.deadline - Date.now(),
     });
 
   const apply = (r: Room, by: string | null, a: Action) => {
