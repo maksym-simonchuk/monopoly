@@ -1,0 +1,20 @@
+{
+  "name": "kyiv-magnate",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @kyiv/server & npm run dev -w @kyiv/client",
+    "build": "npm run build -w @kyiv/client",
+    "start": "npm start -w @kyiv/server",
+    "typecheck": "tsc -p packages/engine && tsc -p packages/server && tsc -p packages/client",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
