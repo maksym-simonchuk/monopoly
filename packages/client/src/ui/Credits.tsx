@@ -19,7 +19,7 @@ export function Credits() {
             <img src={`/img/${c.slug}.webp`} alt="" loading="lazy" />
             <div>
               <a href={c.source} target="_blank" rel="noreferrer">
-                {c.title}
+                {c.title.replace(/^File:/, '')}
               </a>
               <div className="small">
                 {c.author} ·{' '}
