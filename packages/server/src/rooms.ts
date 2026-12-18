@@ -3,7 +3,7 @@ import type { Server, Socket } from 'socket.io';
 import { createGame, dispatch, GameError, MAX_PLAYERS, MIN_PLAYERS, publicView, type Action, type State } from '@kyiv/engine';
 
 export type Timings = { turnMs: number; auctionMs: number; reconnectMs: number; emptyRoomMs: number };
-export const DEFAULT_TIMINGS: Timings = { turnMs: 60_000, auctionMs: 10_000, reconnectMs: 120_000, emptyRoomMs: 600_000 };
+export const DEFAULT_TIMINGS: Timings = { turnMs: 300_000, auctionMs: 10_000, reconnectMs: 120_000, emptyRoomMs: 600_000 };
 
 type Seat = { id: string; token: string; name: string; socket: string | null; dropTimer?: NodeJS.Timeout };
 type Room = {

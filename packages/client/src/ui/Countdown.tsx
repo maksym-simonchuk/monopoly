@@ -13,5 +13,5 @@ export function Countdown({ msLeft }: Props) {
     return () => clearInterval(id);
   }, [msLeft]);
   if (msLeft === null) return null;
-  return <span className={left <= 10 ? 'timer urgent' : 'timer'}>{left} с</span>;
+  return <span className={left <= 10 ? 'timer urgent' : 'timer'}>{left >= 60 ? `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : `${left} с`}</span>;
 }
