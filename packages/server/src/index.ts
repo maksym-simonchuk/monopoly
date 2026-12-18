@@ -2,6 +2,7 @@ import { createReadStream, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join } from 'node:path';
 import { Server } from 'socket.io';
+import { attachRooms } from './rooms.ts';
 
 const PORT = Number(process.env.PORT ?? 3000);
 const STATIC = join(import.meta.dirname, '../../client/dist');
@@ -22,8 +23,6 @@ const http = createServer((req, res) => {
   createReadStream(file).pipe(res);
 });
 
-new Server(http).on('connection', (socket) => {
-  socket.emit('hello', { ok: true });
-});
+attachRooms(new Server(http));
 
 http.listen(PORT, () => console.log(`http://localhost:${PORT}`));

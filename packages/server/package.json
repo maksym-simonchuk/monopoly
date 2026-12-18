@@ -10,5 +10,8 @@
     "@kyiv/engine": "*",
     "socket.io": "^4.8.4",
     "tsx": "^4.23.16"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
   }
 }
